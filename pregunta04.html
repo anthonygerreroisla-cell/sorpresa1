@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f3; /* Rosa muy clarito */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: #ff4d6d;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            z-index: 10;
+        }
+
+        p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* Configuración de los corazones */
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 20px;
+            user-select: none;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿puedo ser tu novio? 🤍</h1>
+    <p>04/03</p>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Alterna entre diferentes emojis de corazón
+            const types = ['❤️', '💖', '✨', '🤍', '🌸'];
+            heart.innerText = types[Math.floor(Math.random() * types.length)];
+            
+            // Posición aleatoria horizontal
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Tamaño aleatorio
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+            
+            // Duración de animación aleatoria para que no suban todos iguales
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+            
+            document.body.appendChild(heart);
+
+            // Borrar el corazón después de que termine la animación
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Crear corazones constantemente
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
